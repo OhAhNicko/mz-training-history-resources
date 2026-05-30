@@ -1,0 +1,13 @@
+/* Extracted compatible styles from van.mz.playerAdvanced that this Training History fork mirrors. */
+.gm_scout_h { font-weight: bold; }
+.gm_s1 { color: red; }
+.gm_s2 { color: darkgoldenrod; }
+.gm_s3 { color: blue; }
+.gm_s4 { color: fuchsia; }
+
+/* Equivalent classes used by MZ - Player Training History */
+.th-skill-potential-hp1, .th-skill-potential-lp1 { color: red; }
+.th-skill-potential-hp2, .th-skill-potential-lp2 { color: darkgoldenrod; }
+.th-skill-potential-hp3, .th-skill-potential-lp3 { color: blue; }
+.th-skill-potential-hp4, .th-skill-potential-lp4 { color: fuchsia; }
+.th-skill-potential-hp1, .th-skill-potential-hp2, .th-skill-potential-hp3, .th-skill-potential-hp4 { font-weight: bold; }

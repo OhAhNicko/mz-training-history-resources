@@ -1,0 +1,594 @@
+/* Ayutthaya.css — fallback stylesheet for "MZ - Player Training History"
+   Created as a compatible replacement for the missing external resource.
+   It is not the original author's file, but covers the classes used by v7.2. */
+
+:root {
+  --th-bg: #f7f3e8;
+  --th-panel: #fffaf0;
+  --th-panel-2: #f2ead8;
+  --th-text: #2b2418;
+  --th-muted: #756a58;
+  --th-border: #cdbb98;
+  --th-border-dark: #9d8659;
+  --th-accent: #7f5b22;
+  --th-accent-2: #b48435;
+  --th-good: #1f8a3b;
+  --th-bad: #b83434;
+  --th-blue: #315f9f;
+  --th-shadow: rgba(0,0,0,.35);
+}
+
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  padding: 2px 5px;
+  border: 1px solid var(--th-border-dark);
+  border-radius: 4px;
+  background: linear-gradient(#fff8e8, #e8d5a7);
+  color: var(--th-accent);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  vertical-align: middle;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+.th-btn:hover {
+  background: linear-gradient(#fffdf4, #e1c584);
+  color: #4d3210;
+}
+
+.th-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,.62);
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+.th-overlay.show {
+  opacity: 1;
+}
+
+.th-modal {
+  position: relative;
+  width: min(1200px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 16px 18px 20px;
+  border: 2px solid var(--th-border-dark);
+  border-radius: 8px;
+  background: var(--th-bg);
+  color: var(--th-text);
+  box-shadow: 0 14px 55px var(--th-shadow);
+  transform: translateY(10px) scale(.985);
+  transition: transform .16s ease;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+.th-modal.show {
+  transform: translateY(0) scale(1);
+}
+
+.th-modal-content {
+  clear: both;
+}
+
+.th-modal-close {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  float: right;
+  width: 30px;
+  height: 30px;
+  margin: -8px -8px 4px 8px;
+  border: 1px solid var(--th-border-dark);
+  border-radius: 50%;
+  background: #fff3d2;
+  color: var(--th-accent);
+  cursor: pointer;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 27px;
+}
+
+.th-modal-close:hover {
+  background: #ffe7a4;
+  color: #4b2f0b;
+}
+
+.th-title {
+  margin: 0 0 12px;
+  color: var(--th-accent);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.th-tabs {
+  width: 100%;
+}
+
+.th-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--th-border);
+}
+
+.th-tab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.th-tab-btn,
+.th-pagination-btn,
+.th-pagination-toggle,
+.th-action-btn {
+  border: 1px solid var(--th-border-dark);
+  border-radius: 4px;
+  background: linear-gradient(#fff8e8, #dfc990);
+  color: var(--th-text);
+  cursor: pointer;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.th-tab-btn:hover,
+.th-pagination-btn:hover:not(:disabled),
+.th-pagination-toggle:hover,
+.th-action-btn:hover {
+  background: linear-gradient(#fffdf6, #d4b36e);
+}
+
+.th-tab-btn.active {
+  background: linear-gradient(#c99743, #8f621e);
+  color: #fff;
+  font-weight: 700;
+}
+
+.th-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.th-pagination-btn:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.th-pagination-indicator {
+  min-width: 48px;
+  text-align: center;
+  color: var(--th-muted);
+  font-weight: 700;
+}
+
+.th-tab-content {
+  display: none;
+}
+
+.th-tab-content.active {
+  display: block;
+}
+
+.th-state-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.th-state-col {
+  min-width: 286px;
+  max-width: 360px;
+  flex: 1 1 300px;
+  padding: 11px;
+  border: 1px solid var(--th-border);
+  border-radius: 6px;
+  background: var(--th-panel);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+.th-state-col h4 {
+  margin: 0 0 7px;
+  color: var(--th-accent);
+  font-size: 16px;
+}
+
+.th-state-col h5 {
+  margin: 10px 0 6px;
+  color: #584420;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+.th-state-info {
+  margin-bottom: 8px;
+  color: var(--th-muted);
+}
+
+.th-state-skills {
+  margin-top: 7px;
+  padding: 7px;
+  border: 1px solid #e0d0ad;
+  border-radius: 5px;
+  background: rgba(255,255,255,.45);
+}
+
+.th-arrival-gains {
+  background: rgba(232, 245, 232, .35);
+}
+
+.th-state-skill {
+  display: grid;
+  grid-template-columns: minmax(124px, 1fr) 92px 54px;
+  align-items: center;
+  gap: 6px;
+  min-height: 23px;
+  padding: 2px 0;
+  border-bottom: 1px dotted rgba(157,134,89,.35);
+}
+
+.th-state-skill:last-child {
+  border-bottom: none;
+}
+
+.th-skill-name {
+  overflow: hidden;
+  color: var(--th-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.th-skill-name strong {
+  font-weight: 700;
+}
+
+.th-skill-val {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 18px;
+}
+
+.th-skill-val img {
+  max-height: 16px;
+  vertical-align: middle;
+}
+
+.th-skill-value-text {
+  color: var(--th-muted);
+  font-size: 11px;
+}
+
+.th-skill-change {
+  min-width: 45px;
+  text-align: right;
+}
+
+.th-skill-increase,
+.th-gain-since-arrival,
+.th-skill-total-increase {
+  color: var(--th-good);
+  font-weight: 700;
+}
+
+.th-skill-total-increase {
+  margin-top: 6px;
+  text-align: right;
+}
+
+.th-skill-maxed,
+.th-maxed-indicator {
+  color: var(--th-bad);
+  font-weight: 700;
+}
+
+.th-initial-balls,
+.th-gained-balls {
+  font-size: 12px;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.th-initial-balls {
+  color: #a19275;
+}
+
+.th-gained-balls {
+  color: var(--th-good);
+}
+
+.th-training-season {
+  margin: 0 0 10px;
+  padding: 10px;
+  border: 1px solid var(--th-border);
+  border-radius: 6px;
+  background: var(--th-panel);
+}
+
+.th-training-season h3,
+.th-training-final-summary,
+.th-training-skilltotals {
+  margin: 0 0 8px;
+  color: var(--th-accent);
+}
+
+.th-training-season ul,
+.th-all-chips-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.th-training-season li,
+.th-all-chips-list li {
+  margin: 3px 0;
+}
+
+.th-chips-list {
+  margin: 7px 0;
+  color: var(--th-muted);
+}
+
+.th-chip-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 1px 3px;
+  padding: 2px 5px;
+  border: 1px solid #dfcfaa;
+  border-radius: 999px;
+  background: #fff8e8;
+  color: var(--th-text);
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.th-chip-icon,
+.th-chip-icon-table {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.th-transfer-info {
+  position: relative;
+  margin-top: 8px;
+  padding: 7px;
+  border: 1px solid #dac798;
+  border-radius: 5px;
+  background: #fff7df;
+}
+
+.th-transfer-header {
+  position: relative;
+  margin-bottom: 4px;
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+.th-transfer-info ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.th-transfer-info li {
+  margin: 3px 0;
+}
+
+.th-transfer-currency-icon {
+  margin-left: 6px;
+  cursor: pointer;
+  color: var(--th-blue);
+}
+
+.th-transfer-currency-dropdown {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  min-width: 84px;
+  max-height: 210px;
+  overflow-y: auto;
+  border: 1px solid var(--th-border-dark);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(0,0,0,.22);
+}
+
+.th-transfer-currency-dropdown.show {
+  display: block;
+}
+
+.th-transfer-currency-dropdown ul {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.th-transfer-currency-dropdown li {
+  margin: 0;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.th-transfer-currency-dropdown li:hover,
+.th-transfer-currency-dropdown li.selected {
+  background: #efe0bd;
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+.th-scout-info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--th-border);
+  border-radius: 6px;
+  background: #fff8e8;
+  color: var(--th-muted);
+}
+
+.th-potential-icon {
+  margin-right: 4px;
+}
+
+.th-potential-skill {
+  font-weight: 700;
+}
+
+/* Training speed / potential color helpers */
+.th-speed-s1, .th-hp-h1, .th-lp-l1, .th-skill-potential-hp1, .th-skill-potential-lp1 { color: #777; }
+.th-speed-s2, .th-hp-h2, .th-lp-l2, .th-skill-potential-hp2, .th-skill-potential-lp2 { color: #6b7d16; }
+.th-speed-s3, .th-hp-h3, .th-lp-l3, .th-skill-potential-hp3, .th-skill-potential-lp3 { color: #1f7f37; }
+.th-speed-s4, .th-hp-h4, .th-lp-l4, .th-skill-potential-hp4, .th-skill-potential-lp4 { color: #1f69b3; }
+.th-speed-s5, .th-hp-h5, .th-lp-l5, .th-skill-potential-hp5, .th-skill-potential-lp5 { color: #8d43b3; }
+
+.th-potential-icon-hp1, .th-potential-icon-lp1 { color: #777; }
+.th-potential-icon-hp2, .th-potential-icon-lp2 { color: #6b7d16; }
+.th-potential-icon-hp3, .th-potential-icon-lp3 { color: #1f7f37; }
+.th-potential-icon-hp4, .th-potential-icon-lp4 { color: #1f69b3; }
+.th-potential-icon-hp5, .th-potential-icon-lp5 { color: #8d43b3; }
+
+.th-compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+#th-compare-pids {
+  min-width: 320px;
+  min-height: 58px;
+  flex: 1 1 320px;
+  padding: 7px;
+  border: 1px solid var(--th-border);
+  border-radius: 5px;
+  background: #fffdf6;
+  color: var(--th-text);
+  resize: vertical;
+}
+
+.th-compare-results-wrapper {
+  margin-top: 10px;
+}
+
+.th-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  background: #fffdf6;
+}
+
+.th-compare-table th,
+.th-compare-table td {
+  padding: 6px 7px;
+  border: 1px solid var(--th-border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.th-compare-table th {
+  background: #e8d5a7;
+  color: var(--th-accent);
+}
+
+.th-compare-table tfoot td {
+  background: #f3e6c6;
+  font-weight: 700;
+}
+
+.th-table-subheader {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.th-compare-graphical-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.th-chart-wrapper {
+  min-height: 330px;
+  padding: 10px;
+  border: 1px solid var(--th-border);
+  border-radius: 6px;
+  background: #fffdf6;
+}
+
+.th-chart-wrapper h3 {
+  margin: 0 0 8px;
+  color: var(--th-accent);
+}
+
+#th-compare-error-log {
+  margin-top: 8px;
+  color: var(--th-bad);
+}
+
+.th-error-message,
+.th-no-data-message {
+  padding: 12px;
+  border: 1px solid #d3a0a0;
+  border-radius: 6px;
+  background: #fff0f0;
+  color: var(--th-bad);
+}
+
+.th-no-data-message {
+  border-color: var(--th-border);
+  background: #fff8e8;
+  color: var(--th-muted);
+}
+
+@media (max-width: 720px) {
+  .th-modal {
+    width: 98vw;
+    padding: 12px;
+  }
+
+  .th-tab-row {
+    align-items: stretch;
+  }
+
+  .th-pagination-controls,
+  .th-tab-buttons {
+    width: 100%;
+  }
+
+  .th-state-col {
+    min-width: 240px;
+  }
+
+  .th-state-skill {
+    grid-template-columns: minmax(100px,1fr) 76px 45px;
+  }
+
+  #th-compare-pids {
+    min-width: 100%;
+  }
+}

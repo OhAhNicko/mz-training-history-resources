@@ -1,0 +1,57 @@
+{
+  "source": "van.mz.playerAdvanced v4.28, extracted from user-provided script text",
+  "usedBy": "MZ - Player Training History v7.2.5-local fork",
+  "soccerBalls": {
+    "green": "data:image/gif;base64,R0lGODlhDAAKAJEDAP///8zM/wAA/////yH5BAEAAAMALAAAAAAMAAoAAAIk3CIpYZ0BABJtxvjMgojTIVwKpl0dCQbQJX3T+jpLNDXGlDUFADs=",
+    "red": "data:image/gif;base64,R0lGODlhDAAKAJEDAP////8AAMyZmf///yH5BAEAAAMALAAAAAAMAAoAAAIk3BQZYp0CAAptxvjMgojTEVwKpl0dCQrQJX3T+jpLNDXGlDUFADs=",
+    "blue": "data:image/gif;base64,R0lGODlhDAAKAJEDAP///5mZmQAAAP///yH5BAEAAAMALAAAAAAMAAoAAAIk3CIpYZ0BABJtxvjMgojTIVwKpl0dCQbQJX3T+jpLNDXGlDUFADs=",
+    "purple": "data:image/gif;base64,R0lGODlhDAAKAJEDAP///5lm/5kzzP///yH5BAEAAAMALAAAAAAMAAoAAAIk3CIpYZ0BABJtxvjMgojTIVwKpl0dCQbQJX3T+jpLNDXGlDUFADs=",
+    "x-marker": "data:image/gif;base64,R0lGODlhBgAKAJEDAJnMZpmZmQAAAP///yH5BAEAAAMALAAAAAAGAAoAAAIRXCRhApAMgoPtVXXS2Lz73xUAOw=="
+  },
+  "hockeyBalls": {
+    "green": "data:image/gif;base64,R0lGODlhDAAKALMNAOnt/+Xr/9ri/6/A/6G1/73L/52x/8/Z/4Wf/32Z/1x9/0Rr/x9N/////wAAAAAAACH5BAEAAA0ALAAAAAAMAAoAAAQwsDXD2FJB6sot0UnHLYckdoJ5VmmzWoi0nAuxSIEyW0qxJBrFAAAYKCoaSYgD1EQAADs=",
+    "red": "data:image/gif;base64,R0lGODlhDAAKANUkAOXq//8pKunt//ZTVPz19dXZ+tzk/+NAV+bl+Ojs//4wMeWkreXp/f4tLvRMT+Dm/+Xr/7lra/4vMepKSv7///ZRUvz8/tmHhs/Z/+xKSfVeYNCJkfhFRPUxOuBUZvRsb9ri//39//hDQv8oKf///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAACQALAAAAAAMAAoAAAZCQBLpMhqJMgiLkEQoOkeDwnLzdIowwuoTlNUWDRSSF/oIkUQBZ6BRAWiEkIlopPgsEhzPMgIQCBgOEiNLQh1PB4RBADs=",
+    "blue": "data:image/gif;base64,R0lGODlhDAAKAMQUALW1teLi4oCAgMDAwB0dHevr6+3t7aCgoDMzM9nZ2bOzs0pKSszMzC0tLX9/f19fXz8/P5qamhISEgAAAP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAABQALAAAAAAMAAoAAAU1IEUpkgQ5hahObNsAatTOTyLOMxHcOKvzvcdB1Oi9FqKCA1I6MR4RlWBgMAwEiIlKJGtFVSEAOw==",
+    "purple": "data:image/gif;base64,R0lGODlhDAAKALMNAOnt/+Xr/9ri/6/A/6G1/73L/52x/8/Z/4Wf/32Z/1x9/4tQ/30+/////wAAAAAAACH5BAEAAA0ALAAAAAAMAAoAAAQwsDXD2FJB6sot0UnHLYckdoJ5VmmzWoi0nAuxSIEyW0qxJBrFAAAYKCoaSYgD1EQAADs=",
+    "x-marker": "data:image/gif;base64,R0lGODlhBgAKAJEDAJnMZpmZmQAAAP///yH5BAEAAAMALAAAAAAGAAoAAAIRXCRhApAMgoPtVXXS2Lz73xUAOw=="
+  },
+  "scoutCss": {
+    "gm_scout_h": "font-weight: bold",
+    "gm_s1": "color: red",
+    "gm_s2": "color: darkgoldenrod",
+    "gm_s3": "color: blue",
+    "gm_s4": "color: fuchsia"
+  },
+  "trainingLevelWeights": {
+    "t1": 0.645,
+    "t2": 1.1,
+    "t3": 2.1,
+    "t4": 3.4,
+    "t5": 4.8,
+    "t6": 6.666,
+    "t7": 9.1,
+    "t8": 12.8,
+    "t9": 18.18,
+    "t10": 24.0
+  },
+  "trainingMarkerRegexes": {
+    "bar_itc": "bar_itc_(\\d+)",
+    "bar_ycc": "bar_ycc_(\\d+)",
+    "bar_pos": "bar_pos_(\\d+)",
+    "bar_neg": "bar_neg_(\\d+)",
+    "trainingType": "&t=([^)]+)"
+  },
+  "trainingTypes": {
+    "pos": "No coach / ordinary training",
+    "coach": "Coach",
+    "camp": "Training camp",
+    "ycc": "YCC camp",
+    "itc": "ITC camp",
+    "neg": "Negative training / lost progress"
+  },
+  "notes": [
+    "The current userscript embeds the soccer ball images and training constants directly, so this file is mainly for self-hosting, review, and future externalization.",
+    "The Advanced script's external libraries pako, Dexie, md5, base64js, and vple are not included because this Training History fork does not use them.",
+    "ECharts remains a @require in the userscript because the original Training History script already used it for comparison charts."
+  ]
+}
